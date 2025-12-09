@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página de Maquillaje - Todo en 1</title>
+  <style>
+    body {
+      background: url('fondo.jpg');
+      color: white;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-attachment: fixed;
+      background-size: cover;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 182, 193, 0.5);
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 105, 180, 0.3));
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+    
+    h1 {
+      color: #ffccf9;
+      font-size: 3.5rem;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(255, 105, 180, 0.8);
+      letter-spacing: 2px;
+      background: linear-gradient(45deg, #ffccf9, #ffb6c1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .subtitle {
+      color: #ffccf9;
+      font-size: 1.2rem;
+      margin-top: 10px;
+      font-style: italic;
+    }
+    
+    .nav-menu {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    
+    .nav-menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      font-weight: bold;
+    }
+    
+    .nav-menu a:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+      background: linear-gradient(135deg, #ff1493, #ff69b4);
+    }
+    
+    .separator {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ff69b4, transparent);
+      margin: 40px 0;
+      border: none;
+    }
+    
+    /* Texto en movimiento */
+    .marquee-container {
+      background: rgba(255, 182, 193, 0.2);
+      border-radius: 10px;
+      padding: 15px;
+      margin: 30px 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 105, 180, 0.5);
+    }
+    
+    .marquee-text {
+      font-size: 1.8rem;
+      color: #ffccf9;
+      font-weight: bold;
+      white-space: nowrap;
+      animation: moveText 15s linear infinite;
+      text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
+    }
+    
+    @keyframes moveText {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    
+    /* Galería de imágenes con enlaces */
+    .gallery-container {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 30px 0;
+      border: 2px solid #ffb6c1;
+      text-align: center;
+    }
+    
+    .gallery-title {
+      color: #ffccf9;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    
+    .store-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 30px 0;
+    }
+    
+    .store-link {
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .store-link:hover {
+      transform: translateY(-10px);
+    }
+    
+    .store-image {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ff69b4;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+    
+    .store-link:hover .store-image {
+      border-color: #ffccf9;
+      box-shadow: 0 12px 30px rgba(255, 105, 180, 0.7);
+      transform: scale(1.05);
+    }
+    
+    .store-name {
+      color: white;
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      background: rgba(255, 105, 180, 0.3);
+      padding: 8px 15px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    
+    .store-link:hover .store-name {
+      background: rgba(255, 105, 180, 0.7);
+      color: #ffccf9;
+    }
+    
+    /* Video section */
+    .video-section {
+      text-align: center;
+      margin: 40px 0;
+      padding: 25px;
+      background: rgba(255, 182, 193, 0.1);
+      border-radius: 15px;
+      border: 2px dashed #ff69b4;
+    }
+    
+    .video-section h3 {
+      color: #ffccf9;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    
+    video {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 3px solid #ff69b4;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
+    }
+    
+    /* Estilo para párrafos de contenido */
+    .content-paragraph {
+      background: rgba(255, 182, 193, 0.1);
+      padding: 25px;
+      border-radius: 15px;
+      margin: 30px 0;
+      border-left: 5px solid #ff69b4;
+      line-height: 1.7;
+    }
+    
+    .content-paragraph p {
+      margin-bottom: 15px;
+      color: #f0f0f0;
+      font-size: 1.1rem;
+      text-align: justify;
+    }
+    
+    .content-paragraph strong {
+      color: #ffccf9;
+    }
+    
+    /* Formularios */
+    section {
+      scroll-margin-top: 30px;
+      margin-bottom: 50px;
+    }
+    
+    .section-title {
+      color: #ffb6c1;
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #ff69b4;
+      display: inline-block;
+    }
+    
+    .form-container {
+      background: linear-gradient(135deg, rgba(255, 182, 193, 0.15), rgba(255, 105, 180, 0.15));
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid #ffb6c1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      color: #ffccf9;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #ff69b4;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #ffccf9;
+      box-shadow: 0 0 15px rgba(255, 204, 249, 0.5);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    input[type="submit"] {
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: all 0.3s ease;
+      border-radius: 50px;
+      width: auto;
+      min-width: 200px;
+    }
+    
+    input[type="submit"]:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(255, 105, 180, 0.7);
+      background: linear-gradient(135deg, #ff1493, #ff69b4);
+    }
+    
+    /* Estilos específicos para selects */
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000px' viewBox='0 0 24 24' fill='%23ff69b4'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 20px;
+      padding-right: 45px;
+      appearance: none;
+    }
+    
+    /* Estilos para las secciones de productos */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .product-category {
+      background: rgba(255, 182, 193, 0.2);
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 5px solid #ff69b4;
+    }
+    
+    .product-category h4 {
+      color: #ffccf9;
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+    
+    .product-category ul {
+      color: #f0f0f0;
+      line-height: 1.8;
+    }
+    
+    /* Tiendas recomendadas */
+    .stores-section {
+      background: rgba(255, 182, 193, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      margin: 40px 0;
+      text-align: center;
+    }
+    
+    .store-banner {
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-size: 1.3rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .nav-menu {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .nav-menu a {
+        width: 80%;
+        text-align: center;
+      }
+      
+      .store-image {
+        width: 150px;
+        height: 150px;
+      }
+      
+      .store-links {
+        gap: 20px;
+      }
+      
+      .marquee-text {
+        font-size: 1.4rem;
+      }
+      
+      .form-container {
+        padding: 20px;
+      }
+      
+      .content-paragraph {
+        padding: 15px;
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .store-image {
+        width: 120px;
+        height: 120px;
+      }
+      
+      .store-links {
+        gap: 15px;
+      }
+      
+      .marquee-text {
+        font-size: 1.2rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .content-paragraph {
+        padding: 12px;
+        font-size: 0.95rem;
+      }
+    }
+    
+    /* Efectos decorativos */
+    .emoji {
+      font-size: 1.5rem;
+      margin-right: 10px;
+    }
+    
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+    
+    .glow {
+      text-shadow: 0 0 15px rgba(255, 105, 180, 0.8);
+    }
+    
+    /* Indicador de clic en imágenes */
+    .store-image {
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .store-image::after {
+      content: "🛍️";
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      background: rgba(255, 105, 180, 0.9);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .store-link:hover .store-image::after {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>💄✨ COSMETICS</h1>
+      <p class="subtitle">Donde la belleza se encuentra con la elegancia</p>
+    </header>
+    
+    <nav class="nav-menu">
+      <a href="#presentacion">💖 Presentación</a>
+      <a href="#tiendas">🛍️ Tiendas Oficiales</a>
+      <a href="#contacto">📩 Contacto</a>
+      <a href="#servicios">💄 Servicios</a>
+      <a href="#opinion">🌟 Opinión</a>
+    </nav>
+    
+    <hr class="separator">
+
+    <!-- =========================== -->
+    <!-- SECCIÓN 1 - PRESENTACIÓN -->
+    <!-- =========================== -->
+    <section id="presentacion">
+      <h2 class="section-title"><span class="emoji">💄</span> Presentación</h2>
+      
+      <!-- Texto en movimiento -->
+      <div class="marquee-container">
+        <div class="marquee-text">
+          ✨ Bienvenido a COSMETICS ✨ | ✨ Descubre tu belleza interior ✨ | ✨ Productos de alta calidad ✨ | 
+          ✨ Maquillaje profesional ✨ | ✨ Tutoriales exclusivos ✨ | ✨ Asesoramiento personalizado ✨
+        </div>
+      </div>
+      
+      <!-- Primer párrafo de 6 líneas -->
+      <div class="content-paragraph">
+        <p>Bienvenida a <strong>COSMETICS</strong>, tu destino definitivo para el mundo del maquillaje y la belleza. En nuestro espacio, fusionamos la última tecnología en cosméticos con técnicas ancestrales de embellecimiento, creando una experiencia única que transforma no solo tu apariencia, sino también tu confianza interior.</p>
+        
+        <p>Cada producto que ofrecemos ha sido cuidadosamente seleccionado por nuestro equipo de expertos en belleza, asegurándonos de que cumpla con los más altos estándares de calidad, seguridad y rendimiento. Desde bases que se funden con tu piel como seda hasta sombras que capturan la esencia de la luz, cada artículo cuenta una historia de innovación y pasión por la belleza.</p>
+        
+        <p>Nuestra filosofía se centra en la individualidad: creemos que no existe un solo estándar de belleza, sino tantos como personas en el mundo. Por eso, te ofrecemos una amplia gama de tonos, texturas y fórmulas que se adaptan a cada tipo de piel, preferencia personal y ocasión especial que merece ser celebrada con un toque de glamour.</p>
+        
+        <p>En COSMETICS, entendemos que el maquillaje es mucho más que un simple producto: es una herramienta de expresión artística, una forma de auto-cuidado y un lenguaje silencioso que comunica quiénes somos. Nuestros tutoriales y asesoramientos están diseñados para empoderarte, enseñándote a utilizar cada producto como una extensión de tu creatividad personal.</p>
+        
+        <p>La sostenibilidad y la ética son valores fundamentales en nuestra marca. Trabajamos exclusivamente con marcas que comparten nuestro compromiso con el comercio justo, la no experimentación animal y el uso responsable de recursos. Cuando eliges COSMETICS, eliges belleza con conciencia.</p>
+        
+        <p>Únete a nuestra comunidad creciente de amantes de la belleza que han descubierto cómo el maquillaje puede ser una fuente de alegría, creatividad y autoexpresión. Desde principiantes hasta profesionales, aquí encontrarás el espacio perfecto para explorar, aprender y brillar con luz propia.</p>
+      </div>
+      
+      <!-- Segundo párrafo de 6 líneas -->
+      <div class="content-paragraph">
+        <p>Nuestra <strong>colección exclusiva</strong> abarca desde los clásicos atemporales hasta las tendencias más vanguardistas del momento. Cada temporada, nuestros compradores viajan por el mundo en busca de innovaciones y descubrimientos que luego ponemos a tu disposición, garantizando que siempre estés un paso adelante en las tendencias de belleza globales.</p>
+        
+        <p>La ciencia detrás de nuestros productos es tan fascinante como los resultados que ofrecen. Colaboramos con laboratorios especializados en dermatología cosmética para desarrollar fórmulas que no solo embellecen, sino que también cuidan tu piel. Ingredientes como ácido hialurónico, vitamina C, niacinamida y antioxidantes naturales están presentes en muchos de nuestros productos estrella.</p>
+        
+        <p>Nuestro sistema de recomendación personalizada utiliza inteligencia artificial para analizar tu tipo de piel, tono, preferencias y necesidades específicas, sugiriéndote los productos perfectos para ti. Esta tecnología avanzada se combina con el toque humano de nuestros asesores de belleza, creando una experiencia de compra única e inigualable.</p>
+        
+        <p>La formación continua es parte fundamental de nuestro ADN. Ofrecemos talleres gratuitos, masterclasses con maquilladores profesionales y sesiones de preguntas y respuestas en vivo donde puedes interactuar directamente con expertos de la industria. Creemos que compartir conocimiento es la mejor manera de construir una comunidad fuerte y empoderada.</p>
+        
+        <p>Nuestro compromiso con la inclusión se refleja en nuestra amplia gama de más de 50 tonos de base, adaptados a todo tipo de profundidades de piel y subtonos. Hemos eliminado términos como "tonos universales" de nuestro vocabulario, reconociendo que la verdadera universalidad reside en ofrecer opciones para cada individualidad.</p>
+        
+        <p>El futuro de la belleza es digital, y estamos a la vanguardia de esta revolución. Desde pruebas virtuales de maquillaje con realidad aumentada hasta tutoriales interactivos en 360°, nuestra plataforma te permite experimentar con productos y técnicas antes de realizar cualquier compra, garantizando que cada adquisición sea exactamente lo que buscas.</p>
+      </div>
+      
+      <!-- Video entre el segundo y tercer párrafo -->
+      <div class="video-section">
+        <h3>💖 Tutorial de Maquillaje Profesional 💖</h3>
+        <video width="640" controls poster="imagen1.jpg">
+          <source src="video_maquillaje.mp4" type="video/mp4">
+          Tu navegador no soporta video HTML5.
+        </video>
+        <p style="color: #ffccf9; margin-top: 15px;">
+          Aprende técnicas profesionales de maquillaje con nuestro tutorial exclusivo
+        </p>
+      </div>
+      
+      <!-- Tercer párrafo de 6 líneas -->
+      <div class="content-paragraph">
+        <p>El servicio al cliente es el corazón de COSMETICS. Nuestro equipo de asesores está disponible 24/7 para resolver tus dudas, ofrecerte recomendaciones personalizadas y acompañarte en cada paso de tu viaje de belleza. Cada consulta es atendida con la misma dedicación y entusiasmo, porque tu satisfacción es nuestra mayor recompensa.</p>
+        
+        <p>Nuestro programa de fidelidad "COSMETICS VIP" ofrece beneficios exclusivos a nuestros clientes más frecuentes: acceso anticipado a lanzamientos, precios especiales, envíos gratuitos, regalos sorpresa mensuales y asesoramiento personalizado con nuestros maquilladores estrella. La lealtad merece ser celebrada y recompensada generosamente.</p>
+        
+        <p>La logística inteligente es otro de nuestros diferenciadores. Hemos desarrollado un sistema de envío que garantiza la entrega de tus productos en 24-48 horas, con embalajes ecológicos que protegen cada artículo mientras minimizan nuestro impacto ambiental. Los pedidos internacionales llegan en un máximo de 5 días hábiles, con todos los trámites aduaneros gestionados por nuestro equipo.</p>
+        
+        <p>La innovación continua nos impulsa a explorar nuevas fronteras en la belleza. Actualmente estamos desarrollando líneas de maquillaje con ingredientes bioactivos cultivados en laboratorio, colaboraciones con artistas digitales para colecciones limitadas y experiencias de realidad virtual que transformarán por completo cómo interactuamos con los cosméticos.</p>
+        
+        <p>La transparencia es un valor no negociable en COSMETICS. Publicamos informes detallados sobre la composición de cada producto, sus pruebas de seguridad y su impacto ambiental. Creemos que tienes derecho a saber exactamente qué estás aplicando en tu piel y cómo fue creado cada artículo que forma parte de tu rutina de belleza.</p>
+        
+        <p>Mira hacia el futuro con nosotras. Estamos trabajando en proyectos revolucionarios que fusionarán biotecnología, inteligencia artificial y arte para crear la próxima generación de productos de belleza. En COSMETICS, no solo seguimos las tendencias; las creamos, siempre con el mismo objetivo: ayudarte a descubrir y celebrar la belleza única que solo tú posees.</p>
+      </div>
+    </section>
+    
+    <hr class="separator">
+
+    <!-- =========================== -->
+    <!-- SECCIÓN 2 - TIENDAS OFICIALES -->
+    <!-- =========================== -->
+    <section id="tiendas">
+      <h2 class="section-title"><span class="emoji">🛍️</span> Tiendas Oficiales</h2>
+      
+      <div class="stores-section">
+        <div class="store-banner">
+          🛍️ Haz clic en cualquier imagen para visitar la tienda oficial de cada marca 🛍️
+        </div>
+        
+        <div class="gallery-container">
+          <h3 class="gallery-title">💖 Nuestras Marcas Recomendadas 💖</h3>
+          
+          <div class="store-links">
+            <!-- Maybelline -->
+            <a href="https://www.maybelline.com/" target="_blank" class="store-link">
+              <img src="logo1.jpg" alt="Maybelline" class="store-image pulse">
+              <div class="store-name">Maybelline</div>
+            </a>
+            
+            <!-- MAC Cosmetics -->
+            <a href="https://www.maccosmetics.com/" target="_blank" class="store-link">
+              <img src="logo2.jpg" alt="MAC Cosmetics" class="store-image pulse">
+              <div class="store-name">MAC Cosmetics</div>
+            </a>
+            
+            <!-- Sephora -->
+            <a href="https://www.sephora.com/" target="_blank" class="store-link">
+              <img src="logo3.jpg" alt="Sephora" class="store-image pulse">
+              <div class="store-name">Sephora</div>
+            </a>
+            
+            <!-- Fenty Beauty -->
+            <a href="https://fentybeauty.com/" target="_blank" class="store-link">
+              <img src="logo4.jpg" alt="Fenty Beauty" class="store-image pulse">
+              <div class="store-name">Fenty Beauty</div>
+            </a>
+          </div>
+          
+          <div class="store-links">
+            <!-- NYX -->
+            <a href="https://www.nyxcosmetics.com/" target="_blank" class="store-link">
+              <img src="logo5.jpg" alt="NYX Cosmetics" class="store-image pulse">
+              <div class="store-name">NYX Cosmetics</div>
+            </a>
+            
+            <!-- Dior -->
+            <a href="https://www.dior.com/" target="_blank" class="store-link">
+              <img src="logo6.jpg" alt="Dior" class="store-image pulse">
+              <div class="store-name">Dior</div>
+            </a>
+            
+            <!-- Too Faced -->
+            <a href="https://www.toofaced.com/" target="_blank" class="store-link">
+              <img src="logo7.jpg" alt="Too Faced" class="store-image pulse">
+              <div class="store-name">Too Faced</div>
+            </a>
+            
+            <!-- Ulta Beauty -->
+            <a href="https://www.ulta.com/" target="_blank" class="store-link">
+              <img src="logo8.jpg" alt="Ulta Beauty" class="store-image pulse">
+              <div class="store-name">Ulta Beauty</div>
+            </a>
+          </div>
+        </div>
+        
+        <p style="color: #ffccf9; margin-top: 30px; font-size: 1.1rem;">
+          💖 Todas nuestras imágenes te llevan directamente a las tiendas oficiales de cada marca. 
+          ¡Encuentra los mejores productos con garantía de autenticidad! 💖
+        </p>
+      </div>
+    </section>
+    
+    <hr class="separator">
+
+    <!-- =========================== -->
+    <!-- SECCIÓN 3 - CONTACTO -->
+    <!-- =========================== -->
+    <section id="contacto">
+      <h2 class="section-title"><span class="emoji">📩</span> Formulario de Contacto</h2>
+      
+      <div class="form-container">
+        <form action="mailto:6iansss@gmail.com" method="post" enctype="text/plain">
+          <label for="nombre">👤 Nombre:</label>
+          <input type="text" id="nombre" name="Nombre" required placeholder="Tu nombre completo">
+          
+          <label for="email">📧 Email:</label>
+          <input type="email" id="email" name="Email" required placeholder="ejemplo@email.com">
+          
+          <label for="telefono">📱 Teléfono:</label>
+          <input type="tel" id="telefono" name="Telefono" placeholder="+34 123 456 789">
+          
+          <label for="direccion">🏠 Dirección:</label>
+          <input type="text" id="direccion" name="Direccion" placeholder="Tu dirección">
+          
+          <label for="mensaje">💌 Mensaje:</label>
+          <textarea id="mensaje" name="Mensaje" rows="5" required placeholder="Escribe tu mensaje aquí..."></textarea>
+          
+          <div style="text-align: center;">
+            <input type="submit" value="✨ Enviar Mensaje">
+          </div>
+        </form>
+      </div>
+    </section>
+    
+    <hr class="separator">
+
+    <!-- =========================== -->
+    <!-- SECCIÓN 4 - SERVICIOS -->
+    <!-- =========================== -->
+    <section id="servicios">
+      <h2 class="section-title"><span class="emoji">💄</span> Catálogo de Productos y Servicios</h2>
+      
+      <div class="product-grid">
+        <div class="product-category">
+          <h4>💅 Productos de Maquillaje</h4>
+          <ul>
+            <li>Bases y correctores</li>
+            <li>Sombras y delineadores</li>
+            <li>Labiales y brillos</li>
+            <li>Rubores e iluminadores</li>
+          </ul>
+        </div>
+        
+        <div class="product-category">
+          <h4>🖌️ Herramientas</h4>
+          <ul>
+            <li>Brochas profesionales</li>
+            <li>Esponjas beauty blender</li>
+            <li>Organizadores</li>
+            <li>Estuches</li>
+          </ul>
+        </div>
+        
+        <div class="product-category">
+          <h4>🌟 Servicios</h4>
+          <ul>
+            <li>Maquillaje para eventos</li>
+            <li>Cursos y talleres</li>
+            <li>Asesoría personal</li>
+            <li>Makeover completo</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="form-container">
+        <form action="mailto:6iansss@gmail.com" method="post" enctype="text/plain">
+          <label for="categoria">📂 Categoría:</label>
+          <select id="categoria" name="Categoria" required>
+            <option value="" disabled selected>Selecciona una categoría</option>
+            <option>💄 Maquillaje para rostro</option>
+            <option>👁️ Ojos</option>
+            <option>👄 Labios</option>
+            <option>🖌️ Brochas</option>
+            <option>🧴 Skincare</option>
+            <option>🌟 Servicio de maquillaje profesional</option>
+          </select>
+          
+          <label for="marca">🏷️ Marcas:</label>
+          <select id="marca" name="Marca">
+            <option value="" disabled selected>Selecciona una marca</option>
+            <option>Maybelline</option>
+            <option>MAC Cosmetics</option>
+            <option>NYX</option>
+            <option>Dior</option>
+            <option>Fenty Beauty</option>
+            <option>Too Faced</option>
+          </select>
+          
+          <label for="tono">🎨 Tonos / Presentación:</label>
+          <select id="tono" name="Tono">
+            <option value="" disabled selected>Selecciona un tono</option>
+            <option>Light</option>
+            <option>Medium</option>
+            <option>Dark</option>
+            <option>Rojo</option>
+            <option>Rosa</option>
+            <option>Nude</option>
+            <option>Brillante</option>
+            <option>Matte</option>
+          </select>
+          
+          <label for="producto">🛒 Productos Disponibles:</label>
+          <select id="producto" name="Producto">
+            <option value="" disabled selected>Selecciona un producto</option>
+            <option>Base líquida</option>
+            <option>Corrector</option>
+            <option>Polvo compacto</option>
+            <option>Rímel / mascara</option>
+            <option>Sombras</option>
+            <option>Labiales</option>
+            <option>Iluminador</option>
+            <option>Rubor</option>
+            <option>Brochas</option>
+            <option>Esponjas</option>
+            <option>Delineador líquido</option>
+          </select>
+          
+          <label for="servicio">💅 Servicios:</label>
+          <select id="servicio" name="Servicio">
+            <option value="" disabled selected>Selecciona un servicio</option>
+            <option>Maquillaje social</option>
+            <option>Maquillaje de noche</option>
+            <option>Maquillaje natural</option>
+            <option>Maquillaje para fotos</option>
+            <option>Maquillaje para XV</option>
+            <option>Maquillaje para boda</option>
+            <option>Curso básico</option>
+            <option>Curso profesional</option>
+          </select>
+          
+          <div style="text-align: center;">
+            <input type="submit" value="🛍️ Enviar Pedido">
+          </div>
+        </form>
+      </div>
+    </section>
+    
+    <hr class="separator">
+
+    <!-- =========================== -->
+    <!-- SECCIÓN 5 - OPINIÓN -->
+    <!-- =========================== -->
+    <section id="opinion">
+      <h2 class="section-title"><span class="emoji">🌟</span> Opinión</h2>
+      
+      <div class="form-container">
+        <p style="color: #ffccf9; text-align: center; font-size: 1.2rem;">
+          Tu opinión nos ayuda a mejorar y ofrecerte el mejor servicio
+        </p>
+        
+        <form action="mailto:6iansss@gmail.com" method="post" enctype="text/plain">
+          <label for="opinion">💭 Comparte tu experiencia con nosotros:</label>
+          <textarea id="opinion" name="Opinion" rows="6" placeholder="Escribe tu opinión aquí..." required></textarea>
+          
+          <div style="text-align: center;">
+            <input type="submit" value="🌟 Enviar Opinión">
+          </div>
+        </form>
+      </div>
+    </section>
+    
+    <footer style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255, 182, 193, 0.3);">
+      <p style="color: #ffccf9; font-size: 1.2rem;">
+        💄 COSMETICS - Tu portal de belleza con enlaces directos a tiendas oficiales 💄
+      </p>
+      <p style="color: #f0f0f0; font-size: 0.9rem;">
+        🛍️ Todas las imágenes son enlaces a tiendas oficiales. ¡Compra con seguridad! 🛍️
+      </p>
+      <p style="color: #f0f0f0; font-size: 0.9rem;">&copy; 2024 Todos los derechos reservados</p>
+    </footer>
+  </div>
+
+  <script>
+    // Interactividad para la página
+    document.addEventListener('DOMContentLoaded', function() {
+      // Navegación suave
+      document.querySelectorAll('.nav-menu a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 50,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+      
+      // Efecto para las imágenes de tiendas
+      const storeImages = document.querySelectorAll('.store-image');
+      storeImages.forEach(img => {
+        img.addEventListener('click', function() {
+          // Efecto visual al hacer clic
+          this.style.transform = 'scale(0.95)';
+          this.style.transition = 'transform 0.2s';
+          
+          setTimeout(() => {
+            this.style.transform = 'scale(1.05)';
+          }, 200);
+        });
+      });
+      
+      // Confirmación antes de ir a tiendas externas
+      const storeLinks = document.querySelectorAll('.store-link');
+      storeLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const storeName = this.querySelector('.store-name').textContent;
+          if (!confirm(`¿Deseas visitar la tienda oficial de ${storeName}?`)) {
+            e.preventDefault();
+          }
+        });
+      });
+      
+      // Efecto para los campos de formulario
+      const formInputs = document.querySelectorAll('input, select, textarea');
+      formInputs.forEach(input => {
+        input.addEventListener('focus', function() {
+          this.parentElement.style.transform = 'scale(1.02)';
+          this.parentElement.style.transition = 'transform 0.3s ease';
+        });
+        
+        input.addEventListener('blur', function() {
+          this.parentElement.style.transform = 'scale(1)';
+        });
+      });
+      
+      // Animación para las imágenes de tiendas
+      setInterval(() => {
+        storeImages.forEach(img => {
+          if (Math.random() > 0.7) {
+            img.style.boxShadow = '0 0 30px rgba(255, 105, 180, 0.8)';
+            setTimeout(() => {
+              img.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.5)';
+            }, 1000);
+          }
+        });
+      }, 3000);
+      
+      // Mostrar información de la tienda al pasar el ratón
+      storeLinks.forEach(link => {
+        link.addEventListener('mouseenter', function() {
+          const storeName = this.querySelector('.store-name').textContent;
+          const storeImages = this.querySelector('.store-image');
+          storeImages.title = `Haz clic para visitar ${storeName}`;
+        });
+      });
+      
+      // Agregar emojis aleatorios al título principal
+      const emojis = ['💄', '✨', '🌟', '💖', '💅', '👑', '🎀', '🌸'];
+      const title = document.querySelector('h1');
+      if (title) {
+        setInterval(() => {
+          const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+          title.innerHTML = title.innerHTML.replace(/💄|✨/g, randomEmoji);
+        }, 3000);
+      }
+      
+      // Efecto de aparición para los párrafos de contenido
+      const contentParagraphs = document.querySelectorAll('.content-paragraph');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      contentParagraphs.forEach(paragraph => {
+        paragraph.style.opacity = '0';
+        paragraph.style.transform = 'translateY(20px)';
+        paragraph.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        observer.observe(paragraph);
+      });
+    });
+  </script>
+</body>
+</html>
